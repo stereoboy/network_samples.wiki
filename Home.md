@@ -1,0 +1,8 @@
+Welcome to the network_performance wiki!
+
+## Performance of transferring np.zeros((640, 480, 4), dtype=np.uint8)
+ 
+| Name | On the Same Machine | Within The Local Network|
+| ---- | ------------------- | ------------------------|
+| tcp socket|    about 200 fps|  11 - 14 hz             |
+| rospy|     117 - 119 hz    |        0.6 ~ 0.8 hz     |
