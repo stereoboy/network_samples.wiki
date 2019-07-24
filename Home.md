@@ -7,4 +7,4 @@ Welcome to the network_performance wiki!
 | tcp socket|    300+  hz    |  11 ~ 14 hz             |
 | rospy|     117 ~ 119 hz    |        0.6 ~ 0.8 hz     |
 |socketio|  25 ~ 33 hz       |   8 - 10 hz             |
-| websocket|  146 ~ 160 hz   | 
+| websocket|  146 ~ 160 hz   |    13 ~ 14 hz           |
