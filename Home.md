@@ -1,4 +1,14 @@
 Welcome to the network_performance wiki!
+## Install
+### WebSocket
+```
+$ pip3 install websocket websocket-client
+```
+### SocketIO 
+```
+$ pip3 uninstall websocket websocket-client
+$ pip3 install python-socket
+```
 
 ## Performance of transferring np.zeros((640, 480, 4), dtype=np.uint8)
  
@@ -6,5 +16,5 @@ Welcome to the network_performance wiki!
 | ---- | ------------------- | ------------------------|
 | tcp socket|    300+  hz    |  11 ~ 14 hz             |
 | rospy|     117 ~ 119 hz    |        0.6 ~ 0.8 hz     |
-|socketio|  25 ~ 33 hz       |   8 - 10 hz             |
+|socketio|  200 ~ 230 hz       |   10 - 11 hz             |
 | websocket|  146 ~ 160 hz   |    13 ~ 14 hz           |
