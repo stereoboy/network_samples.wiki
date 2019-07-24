@@ -4,7 +4,7 @@ Welcome to the network_performance wiki!
 ```
 $ pip3 install websocket websocket-client
 ```
-### SocketIO 
+### Python-SocketIO 
 ```
 $ pip3 uninstall websocket websocket-client
 $ pip3 install python-socket
