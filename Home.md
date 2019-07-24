@@ -4,5 +4,6 @@ Welcome to the network_performance wiki!
  
 | Name | On the Same Machine | Within The Local Network|
 | ---- | ------------------- | ------------------------|
-| tcp socket|    about 200 fps|  11 - 14 hz             |
-| rospy|     117 - 119 hz    |        0.6 ~ 0.8 hz     |
+| tcp socket|    300+  hz    |  11 ~ 14 hz             |
+| rospy|     117 ~ 119 hz    |        0.6 ~ 0.8 hz     |
+|socketio|  25 ~ 33 hz       | 
