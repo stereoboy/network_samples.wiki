@@ -2,12 +2,13 @@ Welcome to the network_performance wiki!
 ## Install
 ### WebSocket
 ```
-$ pip3 install websocket websocket-client
+$ pip3 uninstall python-socketio
+$ pip3 install -I websocket websocket-client
 ```
 ### Python-SocketIO 
 ```
 $ pip3 uninstall websocket websocket-client
-$ pip3 install python-socket
+$ pip3 install -I python-socketio
 ```
 
 ## Performance of transferring np.zeros((640, 480, 4), dtype=np.uint8)
