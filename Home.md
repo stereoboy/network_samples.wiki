@@ -14,7 +14,7 @@ $ pip3 install python-socket
  
 | Name | On the Same Machine | Within The Local Network|
 | ---- | ------------------- | ------------------------|
-| tcp socket|    300+  hz    |  11 ~ 14 hz             |
+| tcp socket|2500+ hz (AF_INET), 2100+ hz (AF_UNIX) |  11 ~ 14 hz             |
 | rospy|     117 ~ 119 hz    |        0.6 ~ 0.8 hz     |
 |socketio|  200 ~ 230 hz       |   10 - 11 hz             |
 | websocket|  146 ~ 160 hz   |    13 ~ 14 hz           |
