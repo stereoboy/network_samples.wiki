@@ -1,4 +1,9 @@
 Welcome to the network_performance wiki!
+
+## References
+* TCP/IP 네트워크 스택 이해하기
+  * https://d2.naver.com/helloworld/47667
+
 ## Install
 ### WebSocket
 ```
