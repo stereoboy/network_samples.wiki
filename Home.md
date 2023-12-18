@@ -17,6 +17,7 @@ $ pip3 install -I python-socketio==4.6.1
 ```
 ### Python-SocketIO `v5.10.0`
 ```
+$ pip3 install eventlet
 $ pip3 uninstall websocket websocket-client
 $ pip3 install -I python-socketio==5.10.0
 ```
@@ -28,5 +29,5 @@ $ pip3 install -I python-socketio==5.10.0
 | tcp socket|2500+ hz (AF_INET), 2100+ hz (AF_UNIX) |  11 ~ 15 hz             |
 | rospy|     117 ~ 119 hz    |        0.6 ~ 0.8 hz     |
 |socketio==4.6.1|  200 ~ 230 hz       |   10 - 11 hz             |
-|socketio==5.10.0|  70 ~ 75 hz       |    hz             |
+|socketio==5.10.0|  70 ~ 75 hz       |    6 ~ 7 hz             |
 | websocket|  146 ~ 160 hz   |    13 ~ 14 hz           |
