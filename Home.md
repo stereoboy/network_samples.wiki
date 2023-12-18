@@ -21,7 +21,14 @@ $ pip3 install eventlet
 $ pip3 uninstall websocket websocket-client
 $ pip3 install -I python-socketio==5.10.0
 ```
-
+* client
+```
+python3 ./client.py -H "http://192.168.0.13"
+```
+* server
+```
+python3 ./server.py
+```
 ## Performance of transferring np.zeros((640, 480, 4), dtype=np.uint8)
  
 | Name | On the Same Machine | Within The Local Network|
