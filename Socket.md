@@ -1,12 +1,24 @@
 ## Reference
+* Chapter 22. Reducing TCP performance spikes
+  * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_for_real_time/8/html/optimizing_rhel_8_for_real_time_for_low_latency_operation/assembly_reducing-tcp-performance-spikes_optimizing-rhel8-for-real-time-for-low-latency-operation
 * Chapter 26. Improving network latency using TCP_NODELAY
   * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_for_real_time/8/html/optimizing_rhel_8_for_real_time_for_low_latency_operation/assembly_improving-network-latency-using-tcp_nodelay_optimizing-rhel8-for-real-time-for-low-latency-operation
-* gio의 socket implementation
+### recv/send implementation
+* glib/gio의 socket implementation
   * https://github.com/GNOME/glib/blob/30d6e911c4c7198f83cf50f1641e33ac34cc1d61/gio/gsocket.c#L3212
-
-* GStreamer의 tcp 구현
+* GStreamer의 tcp recv 구현: while loop을 이용한 recv 구현
   * https://github.com/GStreamer/gstreamer/blob/737c32b9b6d0ff3a9a19803022a154f1d8c7cce1/subprojects/gst-plugins-base/tests/check/elements/multisocketsink.c#L129
-
+* GStreamer의 tcv recv 구현: g_socket_get_available_bytes를 이용한 while loop없는 구현
+  * https://github.com/GStreamer/gstreamer/blob/737c32b9b6d0ff3a9a19803022a154f1d8c7cce1/subprojects/gst-plugins-base/gst/tcp/gsttcpclientsrc.c#L276
+  * glib/gio/gsocket.c
+    * https://github.com/GNOME/glib/blob/30d6e911c4c7198f83cf50f1641e33ac34cc1d61/gio/gsocket.c#L3212
+      * FINREAD를 이용한 g_socket_get_available_bytes for while loop 없는 recv
+  * ioctl의 FIONREAD로 알아온 바이트 크기와 recv 
+    * https://kldp.org/node/19360
+* GStreamer의 tcp send
+  * while loop를 이용한 send 구현: gsttcpclientsink.c
+    * https://github.com/GStreamer/gstreamer/blob/737c32b9b6d0ff3a9a19803022a154f1d8c7cce1/subprojects/gst-plugins-base/gst/tcp/gsttcpclientsink.c#L176
+###
 * Simplified Version
   * https://minimonk.net/677
 
