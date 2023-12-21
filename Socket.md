@@ -1,4 +1,7 @@
 ## Reference
+* gio의 socket implementation
+  * https://github.com/GNOME/glib/blob/30d6e911c4c7198f83cf50f1641e33ac34cc1d61/gio/gsocket.c#L3212
+
 * GStreamer의 tcp 구현
   * https://github.com/GStreamer/gstreamer/blob/737c32b9b6d0ff3a9a19803022a154f1d8c7cce1/subprojects/gst-plugins-base/tests/check/elements/multisocketsink.c#L129
 
