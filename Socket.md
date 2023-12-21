@@ -3,7 +3,7 @@
   * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_for_real_time/8/html/optimizing_rhel_8_for_real_time_for_low_latency_operation/assembly_reducing-tcp-performance-spikes_optimizing-rhel8-for-real-time-for-low-latency-operation
 * Chapter 26. Improving network latency using TCP_NODELAY
   * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_for_real_time/8/html/optimizing_rhel_8_for_real_time_for_low_latency_operation/assembly_improving-network-latency-using-tcp_nodelay_optimizing-rhel8-for-real-time-for-low-latency-operation
-### recv/send implementation
+### TCP recv/send implementation
 * glib/gio의 socket implementation
   * https://github.com/GNOME/glib/blob/30d6e911c4c7198f83cf50f1641e33ac34cc1d61/gio/gsocket.c#L3212
 * GStreamer의 tcp recv 구현: while loop을 이용한 recv 구현
@@ -18,6 +18,9 @@
 * GStreamer의 tcp send
   * while loop를 이용한 send 구현: gsttcpclientsink.c
     * https://github.com/GStreamer/gstreamer/blob/737c32b9b6d0ff3a9a19803022a154f1d8c7cce1/subprojects/gst-plugins-base/gst/tcp/gsttcpclientsink.c#L176
+
+* recv(.., flag=MSG_WAITALL)
+
 ###
 * Simplified Version
   * https://minimonk.net/677
