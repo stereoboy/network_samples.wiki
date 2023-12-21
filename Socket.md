@@ -1,4 +1,6 @@
 ## Reference
+* Chapter 26. Improving network latency using TCP_NODELAY
+  * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_for_real_time/8/html/optimizing_rhel_8_for_real_time_for_low_latency_operation/assembly_improving-network-latency-using-tcp_nodelay_optimizing-rhel8-for-real-time-for-low-latency-operation
 * gio의 socket implementation
   * https://github.com/GNOME/glib/blob/30d6e911c4c7198f83cf50f1641e33ac34cc1d61/gio/gsocket.c#L3212
 
