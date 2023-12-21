@@ -1,3 +1,28 @@
+## Reference
+* Simplified Version
+  * https://minimonk.net/677
+
+* Linux에서는 TCP_NODELAY이 없나요?
+  * https://kldp.org/node/165
+
+* tcp close
+  * 오류를 잡자 : TCP에는 우아한 종료라는 것은 없다
+    * https://sunyzero.tistory.com/269
+  * TCP의 TIME_WAIT를 없애는 법
+    * https://sunyzero.tistory.com/198
+  * TCP Socket Option SO_LINGER
+    * https://velog.io/@jyongk/TCP-%EC%86%8C%EC%BC%93-%EC%98%B5%EC%85%98-SOLINGER
+* SO_RCVTIMEO, SO_SNDTIMEO를 이용한 블록킹 소켓에서의 타임아웃 지정
+  * https://yahon.tistory.com/154
+### sysctl setting for TCP
+* [Linux Speed, Responsiveness, and Latency Reduction with 'sysctl' Settings](https://notes.ponderworthy.com/linux-networking-speed-and-responsiveness)
+  * https://notes.ponderworthy.com/linux-networking-speed-and-responsiveness
+
+* [Low latency TCP settings on Ubuntu](https://serverfault.com/questions/623780/low-latency-tcp-settings-on-ubuntu)
+  * https://serverfault.com/questions/623780/low-latency-tcp-settings-on-ubuntu
+
+* TCP window scale option
+  * https://en.wikipedia.org/wiki/TCP_window_scale_option
 ## CPP
 * build 
 ```
