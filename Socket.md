@@ -1,4 +1,7 @@
 ## Reference
+* GStreamer의 tcp 구현
+  * https://github.com/GStreamer/gstreamer/blob/737c32b9b6d0ff3a9a19803022a154f1d8c7cce1/subprojects/gst-plugins-base/tests/check/elements/multisocketsink.c#L129
+
 * Simplified Version
   * https://minimonk.net/677
 
