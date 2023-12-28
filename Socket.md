@@ -57,11 +57,17 @@ cd build
 cmake ..
 make
 ```
-* client
+### TCP
 ```
+# client
 ./tcp_client  -p 8000 -s 54.193.231.0 -b 8192
-```
-* server
-```
+# server
 ./tcp_server  -p 8000 -b 8192
+```
+### UDP
+```
+# client
+./udp_client  -p 8000 -s 54.193.231.0 -b 8192
+# server
+./udp_server  -p 8000 -b 8192
 ```
