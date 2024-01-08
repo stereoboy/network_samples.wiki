@@ -4,5 +4,5 @@
 
 - [[Socket]]
   - [[Duplex]]
-- [[Socket.io]]
+- [[socket.io]]
 - [[ros2]]
