@@ -1,9 +1,6 @@
-[[Home]]
-
-[[References]]
-
-[[Protocols]]
-
+- [[Home]]
+- [[References]]
+- [[Protocols]]
 - [[Socket]]
   - [[Duplex]]
 - [[socket.io]]
