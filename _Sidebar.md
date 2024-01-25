@@ -1,6 +1,6 @@
 - [[Home]]
 - [[References]]
-  - [[Network Introduction]]
+  - [[네트워크 기초이론]]
 - [[Protocols]]
 - [[Socket]]
   - [[Duplex]]
