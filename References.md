@@ -1,3 +1,7 @@
+## References
+* TCP/IP 네트워크 스택 이해하기
+  * https://d2.naver.com/helloworld/47667
+
 ## Network Introduction
 [<img src="https://img.youtube.com/vi/Bz-K-DPfioE/0.jpg" alt="drawing" width="480"/>](https://www.youtube.com/playlist?list=PLXvgR_grOs1BFH-TuqFsfHqbh-gpMbFoy)
 
