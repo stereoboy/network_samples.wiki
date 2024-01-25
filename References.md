@@ -1,3 +1,9 @@
+## Network Introduction
+[<img src="https://img.youtube.com/vi/Bz-K-DPfioE/0.jpg" alt="drawing" width="480"/>](https://www.youtube.com/playlist?list=PLXvgR_grOs1BFH-TuqFsfHqbh-gpMbFoy)
+
+
+* https://www.youtube.com/playlist?list=PLXvgR_grOs1BFH-TuqFsfHqbh-gpMbFoy
+
 ## Blocking/Nonblocking
 * Example: Nonblocking I/O and select()
   * https://www.ibm.com/docs/en/i/7.2?topic=designs-example-nonblocking-io-select
