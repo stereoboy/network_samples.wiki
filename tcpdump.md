@@ -20,6 +20,12 @@
 
 ...
 
+15:23:36.735663 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50544: Flags [P.], seq 154641:154721, ack 154721, win 489, options [nop,nop,TS val 1819506543 ecr 4092896072], length 80
+15:23:36.735857 IP wom.50544 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 154721:154801, ack 154721, win 502, options [nop,nop,TS val 4092896277 ecr 1819506543], length 80
+15:23:36.938231 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50544: Flags [P.], seq 154721:154801, ack 154801, win 489, options [nop,nop,TS val 1819506749 ecr 4092896277], length 80
+15:23:36.938412 IP wom.50544 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 154801:154881, ack 154801, win 502, options [nop,nop,TS val 4092896480 ecr 1819506749], length 80
+15:23:37.345849 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50544: Flags [P.], seq 154721:154801, ack 154801, win 489, options [nop,nop,TS val 1819507177 ecr 4092896277], length 80
+15:23:37.345849 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50544: Flags [P.], seq 154801:154881, ack 154881, win 489, options [nop,nop,TS val 1819507202 ecr 4092896480], length 80
 15:23:37.345920 IP wom.50544 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], ack 154801, win 502, options [nop,nop,TS val 4092896887 ecr 1819507177,nop,nop,sack 1 {154721:154801}], length 0
 15:23:37.345972 IP wom.50544 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], ack 154881, win 502, options [nop,nop,TS val 4092896887 ecr 1819507202], length 0
 15:23:37.346106 IP wom.50544 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 154881:154961, ack 154881, win 502, options [nop,nop,TS val 4092896887 ecr 1819507202], length 80
