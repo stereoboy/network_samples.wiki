@@ -104,6 +104,72 @@ listening on wlp4s0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
 ...
 
 ```
+* tcpdump on server 54.193.231.0
+```
+ubuntu@ip-172-31-13-19:~$ sudo tcpdump -S port 8000
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), capture size 262144 bytes
+02:19:12.676716 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [S], seq 2777225231, win 64240, options [mss 1460,sackOK,TS val 4164632140 ecr 0,nop,wscale 7], length 0
+02:19:12.676772 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [S.], seq 3756598424, ack 2777225232, win 62643, options [mss 8961,sackOK,TS val 1891242618 ecr 4164632140,nop,wscale 7], length 0
+02:19:12.831416 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], ack 3756598425, win 502, options [nop,nop,TS val 4164632271 ecr 1891242618], length 0
+02:19:12.831645 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777225232:2777228128, ack 3756598425, win 502, options [nop,nop,TS val 4164632272 ecr 1891242618], length 2896
+02:19:12.831658 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777228128, win 467, options [nop,nop,TS val 1891242773 ecr 4164632272], length 0
+02:19:12.833445 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777228128:2777231024, ack 3756598425, win 502, options [nop,nop,TS val 4164632297 ecr 1891242618], length 2896
+02:19:12.833455 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777231024, win 445, options [nop,nop,TS val 1891242775 ecr 4164632297], length 0
+02:19:12.833703 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777231024:2777233232, ack 3756598425, win 502, options [nop,nop,TS val 4164632298 ecr 1891242618], length 2208
+02:19:12.833712 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777233232, win 442, options [nop,nop,TS val 1891242775 ecr 4164632298], length 0
+02:19:12.833746 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756598425:3756601321, ack 2777233232, win 442, options [nop,nop,TS val 1891242775 ecr 4164632298], length 2896
+02:19:12.833751 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756601321:3756604217, ack 2777233232, win 442, options [nop,nop,TS val 1891242775 ecr 4164632298], length 2896
+02:19:12.833844 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756604217:3756606425, ack 2777233232, win 442, options [nop,nop,TS val 1891242775 ecr 4164632298], length 2208
+02:19:12.965270 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777233232:2777236128, ack 3756606425, win 501, options [nop,nop,TS val 4164632429 ecr 1891242775], length 2896
+02:19:12.965271 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], ack 3756601321, win 492, options [nop,nop,TS val 4164632429 ecr 1891242775], length 0
+02:19:12.965271 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], ack 3756604217, win 472, options [nop,nop,TS val 4164632429 ecr 1891242775], length 0
+02:19:12.965271 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], ack 3756606425, win 455, options [nop,nop,TS val 4164632429 ecr 1891242775], length 0
+02:19:12.965306 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777236128, win 442, options [nop,nop,TS val 1891242907 ecr 4164632429], length 0
+02:19:12.965319 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777236128, win 442, options [nop,nop,TS val 1891242907 ecr 4164632429], length 0
+02:19:12.966975 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777236128:2777239024, ack 3756606425, win 501, options [nop,nop,TS val 4164632430 ecr 1891242775], length 2896
+02:19:12.966990 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777239024, win 442, options [nop,nop,TS val 1891242908 ecr 4164632430], length 0
+02:19:12.968765 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777239024:2777241232, ack 3756606425, win 501, options [nop,nop,TS val 4164632432 ecr 1891242775], length 2208
+02:19:12.968777 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777241232, win 442, options [nop,nop,TS val 1891242910 ecr 4164632432], length 0
+02:19:12.968814 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756606425:3756609321, ack 2777241232, win 442, options [nop,nop,TS val 1891242910 ecr 4164632432], length 2896
+02:19:12.968819 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756609321:3756612217, ack 2777241232, win 442, options [nop,nop,TS val 1891242910 ecr 4164632432], length 2896
+02:19:12.968908 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756612217:3756614425, ack 2777241232, win 442, options [nop,nop,TS val 1891242910 ecr 4164632432], length 2208
+...
+
+02:19:15.605202 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777337232:2777340128, ack 3756710425, win 1126, options [nop,nop,TS val 4164635068 ecr 1891245346], length 2896
+02:19:15.605216 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777340128, win 442, options [nop,nop,TS val 1891245547 ecr 4164635068], length 0
+02:19:15.606985 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777340128:2777343024, ack 3756710425, win 1126, options [nop,nop,TS val 4164635070 ecr 1891245346], length 2896
+02:19:15.607000 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777343024, win 442, options [nop,nop,TS val 1891245548 ecr 4164635070], length 0
+02:19:15.608771 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777343024:2777345232, ack 3756710425, win 1126, options [nop,nop,TS val 4164635073 ecr 1891245346], length 2208
+02:19:15.608784 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777345232, win 442, options [nop,nop,TS val 1891245550 ecr 4164635073], length 0
+02:19:15.608823 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756710425:3756713321, ack 2777345232, win 442, options [nop,nop,TS val 1891245550 ecr 4164635073], length 2896
+02:19:15.608828 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756713321:3756716217, ack 2777345232, win 442, options [nop,nop,TS val 1891245550 ecr 4164635073], length 2896
+02:19:15.608886 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756716217:3756718425, ack 2777345232, win 442, options [nop,nop,TS val 1891245550 ecr 4164635073], length 2208
+02:19:15.809052 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], ack 3756713321, win 1171, options [nop,nop,TS val 4164635273 ecr 1891245550], length 0
+02:19:15.809052 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], ack 3756716217, win 1217, options [nop,nop,TS val 4164635273 ecr 1891245550], length 0
+02:19:15.809052 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], ack 3756718425, win 1251, options [nop,nop,TS val 4164635273 ecr 1891245550], length 0
+02:19:15.809119 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], seq 2777345232:2777346680, ack 3756718425, win 1251, options [nop,nop,TS val 4164635273 ecr 1891245550], length 1448
+02:19:15.809164 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777346680:2777348128, ack 3756718425, win 1251, options [nop,nop,TS val 4164635273 ecr 1891245550], length 1448
+02:19:15.809178 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777348128, win 442, options [nop,nop,TS val 1891245751 ecr 4164635273], length 0
+02:19:15.811001 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777348128:2777351024, ack 3756718425, win 1251, options [nop,nop,TS val 4164635274 ecr 1891245550], length 2896
+02:19:15.811014 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777351024, win 442, options [nop,nop,TS val 1891245752 ecr 4164635274], length 0
+02:19:15.814322 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 2777351024:2777353232, ack 3756718425, win 1251, options [nop,nop,TS val 4164635276 ecr 1891245550], length 2208
+02:19:15.814336 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [.], ack 2777353232, win 442, options [nop,nop,TS val 1891245756 ecr 4164635276], length 0
+02:19:15.814378 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756718425:3756721321, ack 2777353232, win 442, options [nop,nop,TS val 1891245756 ecr 4164635276], length 2896
+02:19:15.814383 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756721321:3756724217, ack 2777353232, win 442, options [nop,nop,TS val 1891245756 ecr 4164635276], length 2896
+02:19:15.814452 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [P.], seq 3756724217:3756726425, ack 2777353232, win 442, options [nop,nop,TS val 1891245756 ecr 4164635276], length 2208
+02:19:15.975653 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [F.], seq 2777353232, ack 3756718425, win 1251, options [nop,nop,TS val 4164635439 ecr 1891245550], length 0
+02:19:15.975885 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.60970: Flags [F.], seq 3756726425, ack 2777353233, win 442, options [nop,nop,TS val 1891245917 ecr 4164635439], length 0
+02:19:15.980457 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [R], seq 2777353232, win 0, length 0
+02:19:15.980457 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [R], seq 2777353232, win 0, length 0
+02:19:15.980457 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [R], seq 2777353232, win 0, length 0
+02:19:16.114631 IP 221.150.237.133.60970 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [R], seq 2777353233, win 0, length 0
+^C
+190 packets captured
+190 packets received by filter
+0 packets dropped by kernel
+
+```
 
 ### tcp_client/tcp_server example
 ```
