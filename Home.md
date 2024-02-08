@@ -29,6 +29,16 @@ PING 192.168.1.2 (192.168.1.2) 56(84) bytes of data.
 100 packets transmitted, 100 received, 0% packet loss, time 99223ms
 rtt min/avg/max/mdev = 0.493/1.024/1.245/0.126 ms
 ```
+```
+--- 192.168.1.2 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 99756ms
+rtt min/avg/max/mdev = 0.229/0.943/1.198/0.150 ms
+```
+```
+--- 192.168.1.2 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 99860ms
+rtt min/avg/max/mdev = 0.300/0.945/1.228/0.143 ms
+```
 ### Ethernet Cable Wired with Switch
 ```
 --- 192.168.1.2 ping statistics ---
@@ -44,6 +54,11 @@ rtt min/avg/max/mdev = 0.634/1.031/1.276/0.125 ms
 --- 192.168.1.2 ping statistics ---
 100 packets transmitted, 100 received, 0% packet loss, time 99726ms
 rtt min/avg/max/mdev = 0.234/0.931/1.156/0.134 ms
+```
+```
+--- 192.168.1.2 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 99544ms
+rtt min/avg/max/mdev = 0.258/0.967/1.278/0.156 ms
 ```
 ## Install
 ### WebSocket
