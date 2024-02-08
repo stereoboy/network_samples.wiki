@@ -190,6 +190,86 @@ listening on eth0, link-type EN10MB (Ethernet), capture size 262144 bytes
 ./tcp_client  -p 8000 -s 54.193.231.0 -b 80
 ./tcp_server  -p 8000 -b 80
 ```
+* tcpdump on client
+```
+wom@wom:~$ sudo tcpdump -S tcp port 8000
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on wlp4s0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+12:11:53.451580 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [S], seq 1193859522, win 64240, options [mss 1460,sackOK,TS val 4167792993 ecr 0,nop,wscale 7], length 0
+12:11:53.584980 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [S.], seq 2253110357, ack 1193859523, win 62643, options [mss 1460,sackOK,TS val 1894403470 ecr 4167792993,nop,wscale 7], length 0
+12:11:53.585021 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], ack 2253110358, win 502, options [nop,nop,TS val 4167793126 ecr 1894403470], length 0
+12:11:53.585135 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193859523:1193859603, ack 2253110358, win 502, options [nop,nop,TS val 4167793126 ecr 1894403470], length 80
+12:11:53.771642 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [.], ack 1193859603, win 489, options [nop,nop,TS val 1894403600 ecr 4167793126], length 0
+12:11:53.771642 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253110358:2253110438, ack 1193859603, win 489, options [nop,nop,TS val 1894403601 ecr 4167793126], length 80
+12:11:53.771870 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], ack 2253110438, win 502, options [nop,nop,TS val 4167793313 ecr 1894403601], length 0
+12:11:53.771996 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193859603:1193859683, ack 2253110438, win 502, options [nop,nop,TS val 4167793313 ecr 1894403601], length 80
+12:11:53.976335 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253110438:2253110518, ack 1193859683, win 489, options [nop,nop,TS val 1894403788 ecr 4167793313], length 80
+12:11:53.976652 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193859683:1193859763, ack 2253110518, win 502, options [nop,nop,TS val 4167793518 ecr 1894403788], length 80
+12:11:54.181125 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253110518:2253110598, ack 1193859763, win 489, options [nop,nop,TS val 1894403992 ecr 4167793518], length 80
+12:11:54.181282 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193859763:1193859843, ack 2253110598, win 502, options [nop,nop,TS val 4167793723 ecr 1894403992], length 80
+12:11:54.385934 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253110598:2253110678, ack 1193859843, win 489, options [nop,nop,TS val 1894404197 ecr 4167793723], length 80
+12:11:54.386170 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193859843:1193859923, ack 2253110678, win 502, options [nop,nop,TS val 4167793927 ecr 1894404197], length 80
+12:11:54.590747 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253110678:2253110758, ack 1193859923, win 489, options [nop,nop,TS val 1894404401 ecr 4167793927], length 80
+12:11:54.590994 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193859923:1193860003, ack 2253110758, win 502, options [nop,nop,TS val 4167794132 ecr 1894404401], length 80
+12:11:54.795486 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253110758:2253110838, ack 1193860003, win 489, options [nop,nop,TS val 1894404606 ecr 4167794132], length 80
+12:11:54.795712 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193860003:1193860083, ack 2253110838, win 502, options [nop,nop,TS val 4167794337 ecr 1894404606], length 80
+12:11:55.000256 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253110838:2253110918, ack 1193860083, win 489, options [nop,nop,TS val 1894404810 ecr 4167794337], length 80
+12:11:55.000492 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193860083:1193860163, ack 2253110918, win 502, options [nop,nop,TS val 4167794542 ecr 1894404810], length 80
+12:11:55.204928 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253110918:2253110998, ack 1193860163, win 489, options [nop,nop,TS val 1894405020 ecr 4167794542], length 80
+12:11:55.205132 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193860163:1193860243, ack 2253110998, win 502, options [nop,nop,TS val 4167794746 ecr 1894405020], length 80
+12:11:55.409663 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253110998:2253111078, ack 1193860243, win 489, options [nop,nop,TS val 1894405223 ecr 4167794746], length 80
+12:11:55.409868 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193860243:1193860323, ack 2253111078, win 502, options [nop,nop,TS val 4167794951 ecr 1894405223], length 80
+12:11:55.614660 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253111078:2253111158, ack 1193860323, win 489, options [nop,nop,TS val 1894405425 ecr 4167794951], length 80
+12:11:55.614894 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193860323:1193860403, ack 2253111158, win 502, options [nop,nop,TS val 4167795156 ecr 1894405425], length 80
+12:11:55.819424 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253111158:2253111238, ack 1193860403, win 489, options [nop,nop,TS val 1894405639 ecr 4167795156], length 80
+12:11:55.819668 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 1193860403:1193860483, ack 2253111238, win 502, options [nop,nop,TS val 4167795361 ecr 1894405639], length 80
+12:11:55.868565 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [F.], seq 1193860483, ack 2253111238, win 502, options [nop,nop,TS val 4167795410 ecr 1894405639], length 0
+12:11:55.948996 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [P.], seq 2253111238:2253111318, ack 1193860483, win 489, options [nop,nop,TS val 1894405835 ecr 4167795361], length 80
+12:11:55.949016 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [R], seq 1193860483, win 0, length 0
+12:11:56.001531 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.39798: Flags [F.], seq 2253111318, ack 1193860484, win 489, options [nop,nop,TS val 1894405887 ecr 4167795410], length 0
+12:11:56.001556 IP wom.39798 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [R], seq 1193860484, win 0, length 0
+```
+* tcpdump on server
+```
+ubuntu@ip-172-31-13-19:~$ sudo tcpdump -S port 8000
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), capture size 262144 bytes
+03:11:53.528651 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [S], seq 1193859522, win 64240, options [mss 1460,sackOK,TS val 4167792993 ecr 0,nop,wscale 7], length 0
+03:11:53.528708 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [S.], seq 2253110357, ack 1193859523, win 62643, options [mss 8961,sackOK,TS val 1894403470 ecr 4167792993,nop,wscale 7], length 0
+03:11:53.658988 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], ack 2253110358, win 502, options [nop,nop,TS val 4167793126 ecr 1894403470], length 0
+03:11:53.658989 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193859523:1193859603, ack 2253110358, win 502, options [nop,nop,TS val 4167793126 ecr 1894403470], length 80
+03:11:53.659055 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [.], ack 1193859603, win 489, options [nop,nop,TS val 1894403600 ecr 4167793126], length 0
+03:11:53.659419 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253110358:2253110438, ack 1193859603, win 489, options [nop,nop,TS val 1894403601 ecr 4167793126], length 80
+03:11:53.846887 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [.], ack 2253110438, win 502, options [nop,nop,TS val 4167793313 ecr 1894403601], length 0
+03:11:53.846887 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193859603:1193859683, ack 2253110438, win 502, options [nop,nop,TS val 4167793313 ecr 1894403601], length 80
+03:11:53.846971 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253110438:2253110518, ack 1193859683, win 489, options [nop,nop,TS val 1894403788 ecr 4167793313], length 80
+03:11:54.050220 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193859683:1193859763, ack 2253110518, win 502, options [nop,nop,TS val 4167793518 ecr 1894403788], length 80
+03:11:54.050304 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253110518:2253110598, ack 1193859763, win 489, options [nop,nop,TS val 1894403992 ecr 4167793518], length 80
+03:11:54.255246 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193859763:1193859843, ack 2253110598, win 502, options [nop,nop,TS val 4167793723 ecr 1894403992], length 80
+03:11:54.255333 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253110598:2253110678, ack 1193859843, win 489, options [nop,nop,TS val 1894404197 ecr 4167793723], length 80
+03:11:54.459129 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193859843:1193859923, ack 2253110678, win 502, options [nop,nop,TS val 4167793927 ecr 1894404197], length 80
+03:11:54.459204 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253110678:2253110758, ack 1193859923, win 489, options [nop,nop,TS val 1894404401 ecr 4167793927], length 80
+03:11:54.664516 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193859923:1193860003, ack 2253110758, win 502, options [nop,nop,TS val 4167794132 ecr 1894404401], length 80
+03:11:54.664590 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253110758:2253110838, ack 1193860003, win 489, options [nop,nop,TS val 1894404606 ecr 4167794132], length 80
+03:11:54.868689 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193860003:1193860083, ack 2253110838, win 502, options [nop,nop,TS val 4167794337 ecr 1894404606], length 80
+03:11:54.868759 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253110838:2253110918, ack 1193860083, win 489, options [nop,nop,TS val 1894404810 ecr 4167794337], length 80
+03:11:55.078785 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193860083:1193860163, ack 2253110918, win 502, options [nop,nop,TS val 4167794542 ecr 1894404810], length 80
+03:11:55.078867 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253110918:2253110998, ack 1193860163, win 489, options [nop,nop,TS val 1894405020 ecr 4167794542], length 80
+03:11:55.281383 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193860163:1193860243, ack 2253110998, win 502, options [nop,nop,TS val 4167794746 ecr 1894405020], length 80
+03:11:55.281470 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253110998:2253111078, ack 1193860243, win 489, options [nop,nop,TS val 1894405223 ecr 4167794746], length 80
+03:11:55.484049 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193860243:1193860323, ack 2253111078, win 502, options [nop,nop,TS val 4167794951 ecr 1894405223], length 80
+03:11:55.484142 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253111078:2253111158, ack 1193860323, win 489, options [nop,nop,TS val 1894405425 ecr 4167794951], length 80
+03:11:55.697173 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193860323:1193860403, ack 2253111158, win 502, options [nop,nop,TS val 4167795156 ecr 1894405425], length 80
+03:11:55.697257 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253111158:2253111238, ack 1193860403, win 489, options [nop,nop,TS val 1894405639 ecr 4167795156], length 80
+03:11:55.893722 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [P.], seq 1193860403:1193860483, ack 2253111238, win 502, options [nop,nop,TS val 4167795361 ecr 1894405639], length 80
+03:11:55.893797 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [P.], seq 2253111238:2253111318, ack 1193860483, win 489, options [nop,nop,TS val 1894405835 ecr 4167795361], length 80
+03:11:55.945417 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [F.], seq 1193860483, ack 2253111238, win 502, options [nop,nop,TS val 4167795410 ecr 1894405639], length 0
+03:11:55.945620 IP ip-172-31-13-19.us-west-1.compute.internal.8000 > 221.150.237.133.39798: Flags [F.], seq 2253111318, ack 1193860484, win 489, options [nop,nop,TS val 1894405887 ecr 4167795410], length 0
+03:11:56.023139 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [R], seq 1193860483, win 0, length 0
+03:11:56.076802 IP 221.150.237.133.39798 > ip-172-31-13-19.us-west-1.compute.internal.8000: Flags [R], seq 1193860484, win 0, length 0
+
+```
+
 ```
 15:17:08.072419 IP wom.50544 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [S], seq 1614918228, win 64240, options [mss 1460,sackOK,TS val 4092507614 ecr 0,nop,wscale 7], length 0
 15:17:08.308724 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50544: Flags [S.], seq 1591013398, ack 1614918229, win 62643, options [mss 1460,sackOK,TS val 1819118104 ecr 4092507614,nop,wscale 7], length 0
