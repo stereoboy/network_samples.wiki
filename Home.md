@@ -1,5 +1,11 @@
 Welcome to the network_performance wiki!
-
+## Important Points
+### TCP
+* Routers는 tcp packet을 재구성해서 보낸다. router의 mss 대로 재 편집한다.
+* write시에 packet이 발행된다. 작으면 작은대로 보낸다.
+* 반대편에서 write가 일어나면 그 packet에 Ack가 실려 온다. 
+* write시에 packet이 mss보다 크면 쪼개서 보내는데 이때 ack를 위해서 zero sized packet이 반대편에서 날아올수 있다.
+* 되도록 packet은 최소 mss만큼 보내자
 ## Install
 ### WebSocket
 ```
