@@ -1,7 +1,110 @@
 ### References
 * print-absolute-tcp-sequence-number
   * https://nanxiao.github.io/tcpdump-little-book/posts/print-absolute-tcp-sequence-number.html
+### TCP Flags
+Each TCP packet record that you look at in tcpdump has a section called Flags that appears right after the address and port information. It has one or more letters or dots inside square brackets:
+
+19:51:58.304117 IP 10.20.27.153.59328 > 93.184.216.34.80: Flags [S], seq 2574797435, win 26883, options [mss 8961,sackOK,TS val 689168793 ecr 0,nop,wscale 7], length 0
+Take a look at your tcpdump data again. You'll see different packets having flags such as [S], [S.], [.], [P.], and [F.].
+
+The Flags field in tcpdump tells you which flags, or control bits, are set on each TCP packet.
+
+### What is a flag?
+In low-level computer languages, a flag is a Boolean value — a true or false value — that is stored in memory as a single bit. If a flag bit is 1, we say the flag is set. If the flag bit is 0, the flag is cleared (or unset).
+
+Usually, flags come in groups, each of which can be set or cleared.
+
+### The six basic TCP flags
+The original TCP packet format has six flags. Two more optional flags have since been standardized, but they are much less important to the basic functioning of TCP. For each packet, tcpdump will show you which flags are set on that packet.
+
+SYN (synchronize) [S] — This packet is opening a new TCP session and contains a new initial sequence number.
+FIN (finish) [F] — This packet is used to close a TCP session normally. The sender is saying that they are finished sending, but they can still receive data from the other endpoint.
+PSH (push) [P] — This packet is the end of a chunk of application data, such as an HTTP request.
+RST (reset) [R] — This packet is a TCP error message; the sender has a problem and wants to reset (abandon) the session.
+ACK (acknowledge) [.] — This packet acknowledges that its sender has received data from the other endpoint. Almost every packet except the first SYN will have the ACK flag set.
+URG (urgent) [U] — This packet contains data that needs to be delivered to the application out-of-order. Not used in HTTP or most other current applications.
+### Three-way handshake
+The first packet sent to initiate a TCP session always has the SYN flag set. This initial SYN packet is what a client sends to a server to start opening a TCP connection. This is the first packet you see in the sample tcpdump data, with Flags [S]. This packet also contains a new, randomized sequence number (seq in tcpdump output).
+
+If the server accepts the connection, it sends a packet back that has the SYN and ACK flags, and acknowledges the initial SYN. This is the second packet in the sample data, with Flags [S.]. This contains a different initial sequence number.
+
+(If the server doesn't want to accept the connection, it may not send anything at all. Or it may send a packet with the RST flag.)
+
+Finally, the client acknowledges receiving the SYN|ACK packet by sending an ACK packet of its own.
+
+This exchange of three packets is usually called the TCP three-way handshake. In addition to sequence numbers, the two endpoints also exchange other information used to set up the connection.
+
+### Four-way teardown
+When either endpoint is done sending data into the connection, it can send a FIN packet to indicate that it is finished. The other endpoint will send an ACK to indicate that it has received the FIN.
+
+In the example HTTP data, the client sends its FIN first, as soon as it is done sending the HTTP request. This is the first packet containing Flags [F.].
+
+Eventually the other endpoint will be done sending as well, and will send a FIN of its own. Then the first endpoint will send an ACK.
+
+### In between
+In a long-running connection, there will be many packets exchanged back and forth. Some of them will contain application data; others may be only acknowledgments with no data (length 0). However, all TCP packets in a connection except the initial SYN will contain an acknowledgment of all the data that the sender has received so far. Therefore, they will all have the ACK flag set. (This is why tcpdump depicts the ACK flag with just a dot: it's really common.)
+
+### ICMP and UDP don't have TCP flags
+If you look at tcpdump data for pings or basic DNS lookups, you will not see flags. This is because ping uses ICMP, and basic DNS lookups use UDP. These protocols do not have TCP flags or sequence numbers.
+
+
 ## Examples
+### tcp_client/tcp_server example
+```
+./tcp_client  -p 8000 -s 54.193.231.0 -b 8000
+./tcp_server  -p 8000 -b 8000
+```
+```
+$ sudo tcpdump -S tcp port 8000
+[sudo] password for wom: 
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on wlp4s0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+10:55:18.420750 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [S], seq 484451762, win 64240, options [mss 1460,sackOK,TS val 4163197962 ecr 0,nop,wscale 7], length 0
+10:55:18.552417 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [S.], seq 1953675746, ack 484451763, win 62643, options [mss 1460,sackOK,TS val 1889808454 ecr 4163197962,nop,wscale 7], length 0
+10:55:18.552503 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], ack 1953675747, win 502, options [nop,nop,TS val 4163198094 ecr 1889808454], length 0
+10:55:18.552800 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], seq 484451763:484453211, ack 1953675747, win 502, options [nop,nop,TS val 4163198094 ecr 1889808454], length 1448
+10:55:18.552826 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 484453211:484454659, ack 1953675747, win 502, options [nop,nop,TS val 4163198094 ecr 1889808454], length 1448
+10:55:18.554143 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], seq 484454659:484456107, ack 1953675747, win 502, options [nop,nop,TS val 4163198095 ecr 1889808454], length 1448
+10:55:18.554166 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 484456107:484457555, ack 1953675747, win 502, options [nop,nop,TS val 4163198095 ecr 1889808454], length 1448
+10:55:18.555904 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], seq 484457555:484459003, ack 1953675747, win 502, options [nop,nop,TS val 4163198097 ecr 1889808454], length 1448
+10:55:18.555934 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 484459003:484459763, ack 1953675747, win 502, options [nop,nop,TS val 4163198097 ecr 1889808454], length 760
+10:55:18.727722 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484454659, win 467, options [nop,nop,TS val 1889808585 ecr 4163198094], length 0
+10:55:18.727723 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484457555, win 445, options [nop,nop,TS val 1889808587 ecr 4163198095], length 0
+10:55:18.727723 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484459763, win 442, options [nop,nop,TS val 1889808589 ecr 4163198097], length 0
+10:55:18.727938 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [P.], seq 1953675747:1953678643, ack 484459763, win 442, options [nop,nop,TS val 1889808589 ecr 4163198097], length 2896
+10:55:18.727938 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [P.], seq 1953678643:1953681539, ack 484459763, win 442, options [nop,nop,TS val 1889808589 ecr 4163198097], length 2896
+10:55:18.727938 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [P.], seq 1953681539:1953683747, ack 484459763, win 442, options [nop,nop,TS val 1889808589 ecr 4163198097], length 2208
+10:55:18.727970 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], ack 1953678643, win 492, options [nop,nop,TS val 4163198269 ecr 1889808589], length 0
+10:55:18.727996 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], ack 1953681539, win 472, options [nop,nop,TS val 4163198269 ecr 1889808589], length 0
+10:55:18.728017 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], ack 1953683747, win 455, options [nop,nop,TS val 4163198269 ecr 1889808589], length 0
+10:55:18.728183 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], seq 484459763:484461211, ack 1953683747, win 501, options [nop,nop,TS val 4163198270 ecr 1889808589], length 1448
+10:55:18.728212 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 484461211:484462659, ack 1953683747, win 501, options [nop,nop,TS val 4163198270 ecr 1889808589], length 1448
+10:55:18.729370 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], seq 484462659:484464107, ack 1953683747, win 501, options [nop,nop,TS val 4163198271 ecr 1889808589], length 1448
+10:55:18.729392 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 484464107:484465555, ack 1953683747, win 501, options [nop,nop,TS val 4163198271 ecr 1889808589], length 1448
+10:55:18.732556 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], seq 484465555:484467003, ack 1953683747, win 501, options [nop,nop,TS val 4163198274 ecr 1889808589], length 1448
+10:55:18.732586 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 484467003:484467763, ack 1953683747, win 501, options [nop,nop,TS val 4163198274 ecr 1889808589], length 760
+10:55:18.931303 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484462659, win 442, options [nop,nop,TS val 1889808763 ecr 4163198270], length 0
+10:55:18.931303 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484462659, win 442, options [nop,nop,TS val 1889808763 ecr 4163198270], length 0
+10:55:18.931303 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484465555, win 442, options [nop,nop,TS val 1889808764 ecr 4163198271], length 0
+10:55:18.931303 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484467763, win 442, options [nop,nop,TS val 1889808766 ecr 4163198274], length 0
+10:55:18.932637 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [P.], seq 1953683747:1953686643, ack 484467763, win 442, options [nop,nop,TS val 1889808766 ecr 4163198274], length 2896
+10:55:18.932638 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [P.], seq 1953686643:1953689539, ack 484467763, win 442, options [nop,nop,TS val 1889808766 ecr 4163198274], length 2896
+10:55:18.932638 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [P.], seq 1953689539:1953691747, ack 484467763, win 442, options [nop,nop,TS val 1889808766 ecr 4163198274], length 2208
+10:55:18.932788 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], ack 1953691747, win 501, options [nop,nop,TS val 4163198474 ecr 1889808766], length 0
+10:55:18.932882 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], seq 484467763:484469211, ack 1953691747, win 501, options [nop,nop,TS val 4163198474 ecr 1889808766], length 1448
+10:55:18.932894 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 484469211:484470659, ack 1953691747, win 501, options [nop,nop,TS val 4163198474 ecr 1889808766], length 1448
+10:55:18.934404 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], seq 484470659:484472107, ack 1953691747, win 501, options [nop,nop,TS val 4163198476 ecr 1889808766], length 1448
+10:55:18.934425 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 484472107:484473555, ack 1953691747, win 501, options [nop,nop,TS val 4163198476 ecr 1889808766], length 1448
+10:55:18.937467 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [.], seq 484473555:484475003, ack 1953691747, win 501, options [nop,nop,TS val 4163198479 ecr 1889808766], length 1448
+10:55:18.937497 IP wom.50634 > ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000: Flags [P.], seq 484475003:484475763, ack 1953691747, win 501, options [nop,nop,TS val 4163198479 ecr 1889808766], length 760
+10:55:19.137214 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484470659, win 442, options [nop,nop,TS val 1889808967 ecr 4163198474], length 0
+10:55:19.137214 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484473555, win 442, options [nop,nop,TS val 1889808969 ecr 4163198476], length 0
+10:55:19.137214 IP ec2-54-193-231-0.us-west-1.compute.amazonaws.com.8000 > wom.50634: Flags [.], ack 484475763, win 442, options [nop,nop,TS val 1889808971 ecr 4163198479], length 0
+
+...
+
+```
+
 ### tcp_client/tcp_server example
 ```
 ./tcp_client  -p 8000 -s 54.193.231.0 -b 80
@@ -51,48 +154,3 @@
 
 
 ```
-### TCP Flags
-Each TCP packet record that you look at in tcpdump has a section called Flags that appears right after the address and port information. It has one or more letters or dots inside square brackets:
-
-19:51:58.304117 IP 10.20.27.153.59328 > 93.184.216.34.80: Flags [S], seq 2574797435, win 26883, options [mss 8961,sackOK,TS val 689168793 ecr 0,nop,wscale 7], length 0
-Take a look at your tcpdump data again. You'll see different packets having flags such as [S], [S.], [.], [P.], and [F.].
-
-The Flags field in tcpdump tells you which flags, or control bits, are set on each TCP packet.
-
-### What is a flag?
-In low-level computer languages, a flag is a Boolean value — a true or false value — that is stored in memory as a single bit. If a flag bit is 1, we say the flag is set. If the flag bit is 0, the flag is cleared (or unset).
-
-Usually, flags come in groups, each of which can be set or cleared.
-
-### The six basic TCP flags
-The original TCP packet format has six flags. Two more optional flags have since been standardized, but they are much less important to the basic functioning of TCP. For each packet, tcpdump will show you which flags are set on that packet.
-
-SYN (synchronize) [S] — This packet is opening a new TCP session and contains a new initial sequence number.
-FIN (finish) [F] — This packet is used to close a TCP session normally. The sender is saying that they are finished sending, but they can still receive data from the other endpoint.
-PSH (push) [P] — This packet is the end of a chunk of application data, such as an HTTP request.
-RST (reset) [R] — This packet is a TCP error message; the sender has a problem and wants to reset (abandon) the session.
-ACK (acknowledge) [.] — This packet acknowledges that its sender has received data from the other endpoint. Almost every packet except the first SYN will have the ACK flag set.
-URG (urgent) [U] — This packet contains data that needs to be delivered to the application out-of-order. Not used in HTTP or most other current applications.
-### Three-way handshake
-The first packet sent to initiate a TCP session always has the SYN flag set. This initial SYN packet is what a client sends to a server to start opening a TCP connection. This is the first packet you see in the sample tcpdump data, with Flags [S]. This packet also contains a new, randomized sequence number (seq in tcpdump output).
-
-If the server accepts the connection, it sends a packet back that has the SYN and ACK flags, and acknowledges the initial SYN. This is the second packet in the sample data, with Flags [S.]. This contains a different initial sequence number.
-
-(If the server doesn't want to accept the connection, it may not send anything at all. Or it may send a packet with the RST flag.)
-
-Finally, the client acknowledges receiving the SYN|ACK packet by sending an ACK packet of its own.
-
-This exchange of three packets is usually called the TCP three-way handshake. In addition to sequence numbers, the two endpoints also exchange other information used to set up the connection.
-
-### Four-way teardown
-When either endpoint is done sending data into the connection, it can send a FIN packet to indicate that it is finished. The other endpoint will send an ACK to indicate that it has received the FIN.
-
-In the example HTTP data, the client sends its FIN first, as soon as it is done sending the HTTP request. This is the first packet containing Flags [F.].
-
-Eventually the other endpoint will be done sending as well, and will send a FIN of its own. Then the first endpoint will send an ACK.
-
-### In between
-In a long-running connection, there will be many packets exchanged back and forth. Some of them will contain application data; others may be only acknowledgments with no data (length 0). However, all TCP packets in a connection except the initial SYN will contain an acknowledgment of all the data that the sender has received so far. Therefore, they will all have the ACK flag set. (This is why tcpdump depicts the ACK flag with just a dot: it's really common.)
-
-### ICMP and UDP don't have TCP flags
-If you look at tcpdump data for pings or basic DNS lookups, you will not see flags. This is because ping uses ICMP, and basic DNS lookups use UDP. These protocols do not have TCP flags or sequence numbers.
