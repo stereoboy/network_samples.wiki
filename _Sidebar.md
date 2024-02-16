@@ -8,5 +8,5 @@
 - [[socket.io]]
 - [[ros2]]
 - Performance Tests
-  - [[ping]]
+  - [[ping performance test]]
   - [[]]
