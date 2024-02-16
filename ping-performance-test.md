@@ -1,5 +1,97 @@
 
-## Ethernet Cable
+# Ethernet Cable
+### Test setup
+<details>
+  <summary> show me </summary>
+
+
+
+* Machine #1
+  ```
+  uname -a
+  Linux wom 5.15.0-94-generic #104-Ubuntu SMP Tue Jan 9 15:25:40 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
+  ```
+  ```
+  lsb_release -a
+  LSB Version:	core-11.1.0ubuntu4-noarch:security-11.1.0ubuntu4-noarch
+  Distributor ID:	Ubuntu
+  Description:	Ubuntu 22.04.2 LTS
+  Release:	22.04
+  Codename:	jammy
+  ```
+  * `ifconfig enp6s0`
+    ```
+    enp6s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+            inet 192.168.1.2  netmask 255.255.255.0  broadcast 192.168.1.255
+            inet6 fe80::3356:710e:8b50:e566  prefixlen 64  scopeid 0x20<link>
+            ether d8:9e:f3:98:c1:76  txqueuelen 1000  (Ethernet)
+            RX packets 648  bytes 68020 (68.0 KB)
+            RX errors 0  dropped 522  overruns 0  frame 0
+            TX packets 128  bytes 21868 (21.8 KB)
+            TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+            device interrupt 19
+
+    ```
+  * `sudo lshw -class network`
+    ```
+      *-network
+          description: Ethernet interface
+          product: Killer E2500 Gigabit Ethernet Controller
+          vendor: Qualcomm Atheros
+          physical id: 0
+          bus info: pci@0000:06:00.0
+          logical name: enp6s0
+          version: 10
+          serial: d8:9e:f3:98:c1:76
+          size: 1Gbit/s
+          capacity: 1Gbit/s
+          width: 64 bits
+          clock: 33MHz
+          capabilities: pm pciexpress msi msix bus_master cap_list ethernet physical tp 10bt 10bt-fd 100bt 100bt-fd 1000bt-fd autonegotiation
+          configuration: autonegotiation=on broadcast=yes driver=alx driverversion=5.15.0-94-generic duplex=full ip=192.168.1.2 latency=0 link=yes multicast=yes port=twisted pair speed=1Gbit/s
+          resources: irq:19 memory:ec400000-ec43ffff ioport:d000(size=128)
+
+    ```
+
+* Machine #2 (Orin)
+  ```
+  uname -a
+  Linux nesfr7-01 5.10.104-tegra #1 SMP PREEMPT Wed Aug 10 20:17:07 PDT 2022 aarch64 aarch64 aarch64 GNU/Linux
+  ```
+  ```
+  lsb_release -a
+  No LSB modules are available.
+  Distributor ID: Ubuntu
+  Description:    Ubuntu 20.04.4 LTS
+  Release:        20.04
+  Codename:       focal
+  ```
+  * `ifconfig`
+    ```
+    eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1466
+            inet 192.168.1.2  netmask 255.255.255.0  broadcast 192.168.1.255
+            inet6 fe80::856:5412:f110:5eb5  prefixlen 64  scopeid 0x20<link>
+            ether 48:b0:2d:a4:f7:f0  txqueuelen 1000  (Ethernet)
+            RX packets 126  bytes 14689 (14.6 KB)
+            RX errors 0  dropped 87  overruns 0  frame 0
+            TX packets 46  bytes 7034 (7.0 KB)
+            TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+    ```
+  * `lshw -class network`
+    ```
+      *-network:1
+          description: Ethernet interface
+          physical id: 2
+          logical name: eth0
+          serial: 48:b0:2d:a4:f7:f0
+          size: 1Gbit/s
+          capacity: 10Gbit/s
+          capabilities: ethernet physical 100bt 100bt-fd 1000bt-fd 10000bt-fd autonegotiation
+          configuration: autonegotiation=on broadcast=yes driver=nvethernet driverversion=5.10.104-tegra duplex=full ip=192.168.1.2 link=yes multicast=yes port=twisted pair speed=1Gbit/s
+
+    ```
+</details>
+
 ### Direct Ethernet Cable Wired without Switch
 ```
 wom@wom:~$ ping -c100 192.168.1.2
