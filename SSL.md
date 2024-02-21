@@ -10,7 +10,7 @@
   [<img src="https://img.youtube.com/vi/cAInFAY_Ki8/0.jpg" alt="drawing" width="480"/>](https://youtu.be/cAInFAY_Ki8)
 
 ## Examples
-* 
+* [How to create Python secure websocket client request?](https://stackoverflow.com/questions/46852066/how-to-create-python-secure-websocket-client-request)
   * https://stackoverflow.com/questions/46852066/how-to-create-python-secure-websocket-client-request
 * SSL 간단한 서버 클라이언트 만들기
   * https://blog.naver.com/username1103/222111281954
