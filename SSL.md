@@ -16,7 +16,11 @@
   * https://blog.naver.com/username1103/222111281954
 * SSL로 서버와 통신하려면?
   * https://wikidocs.net/125373
-* https://docs.python.org/3/library/ssl.html#socket-creation
+* TLS/SSL wrapper for socket objects
+  * https://docs.python.org/3/library/ssl.html#socket-creation
+* WebSockets Quick Start
+  * https://websockets.readthedocs.io/en/stable/howto/quickstart.html
+
 ## Summary
 ### Client side
 * CA
