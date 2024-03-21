@@ -5,9 +5,9 @@
 * [ssl](https://docs.python.org/3/library/ssl.html#module-ssl) — TLS/SSL wrapper for socket objects
   * https://docs.python.org/3/library/ssl.html#module-ssl
 
-* SSL
+* SSL HTTPS 개념잡기 및 실습
 
-  [<img src="https://img.youtube.com/vi/cAInFAY_Ki8/0.jpg" alt="drawing" width="480"/>](https://youtu.be/cAInFAY_Ki8)
+  [<img src="https://img.youtube.com/vi/cAInFAY_Ki8/0.jpg" alt="drawing" width="480"/>](https://www.youtube.com/playlist?list=PLRUS1nW-CfneHE_Ajr-iYMdyuCUIp1e_r)
 
 ## Examples
 * [How to create Python secure websocket client request?](https://stackoverflow.com/questions/46852066/how-to-create-python-secure-websocket-client-request)
