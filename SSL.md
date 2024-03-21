@@ -16,10 +16,11 @@
   * https://blog.naver.com/username1103/222111281954
 * SSL로 서버와 통신하려면?
   * https://wikidocs.net/125373
-
+* https://docs.python.org/3/library/ssl.html#socket-creation
 ## Summary
 ### Client side
 * CA
+  * public Key + ...
 ### Server side
-* Cert Chain
-* Private Key
+* Cert Chain (or full chain or Cert)
+* Private Key (or server key)
