@@ -6,6 +6,7 @@
   * https://docs.python.org/3/library/ssl.html#module-ssl
 
 * SSL HTTPS 개념잡기 및 실습
+  * https://www.youtube.com/playlist?list=PLRUS1nW-CfneHE_Ajr-iYMdyuCUIp1e_r
 
   [<img src="https://img.youtube.com/vi/cAInFAY_Ki8/0.jpg" alt="drawing" width="480"/>](https://www.youtube.com/playlist?list=PLRUS1nW-CfneHE_Ajr-iYMdyuCUIp1e_r)
 
