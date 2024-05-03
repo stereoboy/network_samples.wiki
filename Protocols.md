@@ -3,7 +3,10 @@
   * https://velog.io/@yooniverseis/16.-SCTPStream-Control-Transmission-Protocol%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%BC%EA%B9%8C
 
 
-## Chat GPT 3.5 answer for question: what is  better protocol in tcp, udp, sctp for ultra low latency
+## SCTP
+### Why was SCTP Selected for WebRTC’s Data Channel?
+* https://bloggeek.me/sctp-data-channel/
+### Chat GPT 3.5 answer for question: what is  better protocol in tcp, udp, sctp for ultra low latency
 
 Choosing the "better" protocol among TCP, UDP, and SCTP (Stream Control Transmission Protocol) for ultra-low latency depends on various factors and the specific requirements of your application. Each protocol has its strengths and weaknesses, and the suitability of a protocol depends on the nature of the data transfer, reliability requirements, and the network conditions. Here's a brief overview:
 
