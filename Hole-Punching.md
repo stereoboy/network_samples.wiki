@@ -8,6 +8,9 @@
 * TURN Server Test Page
   * https://webrtc.github.io/samples/src/content/peerconnection/trickle-ice/
 
+* Public STUN Server List
+  * https://gist.github.com/mondain/b0ec1cf5f60ae726202e
+
 ```
 pip install pystun3
 ```
