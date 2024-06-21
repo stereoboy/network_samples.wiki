@@ -1,3 +1,151 @@
+#### STUN Server
+* Coturn
+  * https://github.com/coturn/coturn
+* STUNTMAN
+  * https://www.stunprotocol.org/
+  * Git Repository
+    * https://github.com/jselbie/stunserver
+* TURN Server Test Page
+  * https://webrtc.github.io/samples/src/content/peerconnection/trickle-ice/
+
+```
+pip install pystun3
+```
+```
+import stun
+nat_type, external_ip, external_port = stun.get_ip_info(stun_host="stun.l.google.com", stun_port=19302, source_port=8080)
+
+
+print(nat_type)
+print(external_ip)
+print(external_port)
+```
+```
+Traceback (most recent call last):
+  File "/home/wom/jylee/gstreamer_samples/remote/./use_stun2.py", line 6, in <module>
+    nat_type, external_ip, external_port = stun.get_ip_info(stun_host="stun.l.google.com", stun_port=19302, source_port=443)
+  File "/home/wom/.local/lib/python3.10/site-packages/stun/__init__.py", line 249, in get_ip_info
+    s.bind((source_ip, source_port))
+PermissionError: [Errno 13] Permission denied
+wom@wom:~/jylee/gstreamer_samples/remote (main)$ fg
+vim ./use_stun2.py
+
+[1]+  Stopped                 vim ./use_stun2.py
+wom@wom:~/jylee/gstreamer_samples/remote (main)$ python3 ./use_stun2.py 
+Full Cone
+221.150.237.133
+
+```
+
+* STUN and netcat Demo
+  * https://stackoverflow.com/questions/40286563/send-udp-to-client-behind-a-nat-using-stun
+  * https://unix.stackexchange.com/questions/592086/netcat-nc-getnameinfo-temporary-failure-in-name-resolution
+```
+wom@wom:~$ nc -u -p 22948 54.193.231.0 5009
+XXXXXtest
+test
+test
+test
+test
+------------------------------------------------
+ubuntu@ip-172-31-13-19:~/gstreamer_samples/remote/relay$ nc -v -u  -p 5009 221.150.237.133 22948                                                                                                               
+Connection to 221.150.237.133 22948 port [udp/*] succeeded!
+test
+test
+test
+test
+test
+
+
+```
+
+* stun-client on ubuntu
+  * https://manpages.ubuntu.com/manpages/jammy/man1/stun.1.html
+  * https://stackoverflow.com/questions/69501464/python3-getting-external-port-from-stun-server
+```
+sudo apt-get install stun-client
+...
+stun stun.l.google.com:19302  0 -v
+STUN client version 0.97
+running test number 0
+Opened port 28039 with fd 3
+Opened port 28040 with fd 4
+Encoding stun message: 
+Encoding ChangeRequest: 0
+
+About to send msg of len 28 to 172.217.213.127:19302
+Encoding stun message: 
+Encoding ChangeRequest: 4
+
+About to send msg of len 28 to 172.217.213.127:19302
+Encoding stun message: 
+Encoding ChangeRequest: 2
+
+About to send msg of len 28 to 172.217.213.127:19302
+Received stun message: 32 bytes
+MappedAddress = 211.210.70.216:28039
+Received message of type 257  id=1
+Encoding stun message: 
+Encoding ChangeRequest: 4
+
+About to send msg of len 28 to 172.217.213.127:19302
+Encoding stun message: 
+Encoding ChangeRequest: 2
+
+About to send msg of len 28 to 172.217.213.127:19302
+Encoding stun message: 
+Encoding ChangeRequest: 0
+
+About to send msg of len 28 to 211.210.70.216:28039
+Received stun message: 32 bytes
+MappedAddress = 211.210.70.216:28040
+Received message of type 257  id=2
+Received stun message: 32 bytes
+MappedAddress = 211.210.70.216:28040
+Received message of type 257  id=3
+Received stun message: 32 bytes
+MappedAddress = 211.210.70.216:28040
+Received message of type 257  id=2
+Received stun message: 32 bytes
+MappedAddress = 211.210.70.216:28040
+Received message of type 257  id=3
+Encoding stun message: 
+Encoding ChangeRequest: 0
+
+About to send msg of len 28 to 211.210.70.216:28039
+Encoding stun message: 
+Encoding ChangeRequest: 0
+
+About to send msg of len 28 to 211.210.70.216:28039
+Encoding stun message: 
+Encoding ChangeRequest: 0
+
+About to send msg of len 28 to 211.210.70.216:28039
+Encoding stun message: 
+Encoding ChangeRequest: 0
+
+About to send msg of len 28 to 211.210.70.216:28039
+Encoding stun message: 
+Encoding ChangeRequest: 0
+
+About to send msg of len 28 to 211.210.70.216:28039
+Encoding stun message: 
+Encoding ChangeRequest: 0
+
+About to send msg of len 28 to 211.210.70.216:28039
+test I = 1
+test II = 1
+test III = 1
+test I(2) = 0
+is nat  = 1
+mapped IP same = 1
+hairpin = 0
+preserver port = 1
+Primary: Independent Mapping, Independent Filter, preserves ports, no hairpin	
+Return value is 0x000013
+
+```
+
 ## Hole Punching
 *
 * python-nat-hole-punching
