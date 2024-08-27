@@ -5,7 +5,9 @@
 - [[Protocols]]
 - [[Socket]]
   - [[Duplex]]
+  - [[android-socket-cpp]]
 - [[socket.io]]
+  - [[android-socket.io-cpp]]
 - [[ros2]]
 - Performance Tests
   - [[ping performance test]]
