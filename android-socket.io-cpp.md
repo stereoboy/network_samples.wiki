@@ -1,8 +1,14 @@
-```
 
+```
 git submodule update --init --recursive
 ```
 ## SSL for Android
+
+* OpenSSL for Android
+  * https://github.com/openssl/openssl/blob/OpenSSL_1_1_1-stable/NOTES.ANDROID
+* Android Studio Setup
+  * https://developer.android.com/studio/projects/gradle-external-native-builds#groovy
+  * 
 ```
 git clone git@github.com:openssl/openssl.git
 
@@ -36,4 +42,19 @@ Creating Makefile
 ***   'Troubleshooting' section in the INSTALL file first)         ***
 ***                                                                ***
 **********************************************************************
+```
+* https://hankyo-dev.tistory.com/entry/Android-%EB%AF%B8%EB%A6%AC-%EB%B9%8C%EB%93%9C%EB%90%9C-Dynamic-Libraryso-file-Android-Project%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95
+* https://developer.android.com/studio/projects/gradle-external-native-builds#groovy
+```
+app/src/main/jniLibs (master)$ tree
+.
+├── arm64-v8a
+│   ├── libcrypto.so
+│   └── libssl.so
+├── armeabi-v7a
+├── x86
+└── x86_64
+    ├── libcrypto.so
+    └── libssl.so
+
 ```
