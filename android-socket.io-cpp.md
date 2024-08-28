@@ -10,7 +10,8 @@ git submodule update --init --recursive
   * https://developer.android.com/studio/projects/gradle-external-native-builds#groovy
   * 
 ```
-git clone git@github.com:openssl/openssl.git
+cd app/src/main/jniLibs/
+git clone git@github.com:openssl/openssl.git openssl_src
 
 git checkout OpenSSL_1_1_1-stable 
 Branch 'OpenSSL_1_1_1-stable' set up to track remote branch 'OpenSSL_1_1_1-stable' from 'origin'.
@@ -25,9 +26,32 @@ export PATH=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:$ANDROID
 * `x86`
 ```
 mkdir x86
-cd x86
- ../Configure android-x86 --openssldir=../  -D__ANDROID_API__=30
+cd app/src/main/jniLibs/x86
+../openssl_src/Configure --openssldir=../openssl_src  android-x86 -D__ANDROID_API__=30
 Configuring OpenSSL version 1.1.1x-dev (0x10101180L) for android-x86
+Using os-specific seed configuration
+Creating configdata.pm
+Creating Makefile
+
+**********************************************************************
+***                                                                ***
+***   OpenSSL has been successfully configured                     ***
+***                                                                ***
+***   If you encounter a problem while building, please open an    ***
+***   issue on GitHub <https://github.com/openssl/openssl/issues>  ***
+***   and include the output from the following command:           ***
+***                                                                ***
+***       perl configdata.pm --dump                                ***
+***                                                                ***
+***   (If you are new to OpenSSL, you might want to consult the    ***
+***   'Troubleshooting' section in the INSTALL file first)         ***
+***                                                                ***
+**********************************************************************
+```
+* `x86_64`
+```
+../openssl_src/Configure --openssldir=../openssl_src  android-x86_64 -D__ANDROID_API__=30
+Configuring OpenSSL version 1.1.1x-dev (0x10101180L) for android-x86_64
 Using os-specific seed configuration
 Creating configdata.pm
 Creating Makefile
@@ -49,7 +73,8 @@ Creating Makefile
 ```
 * `arm64-v8a`
 ```
-./Configure android-arm64 -D__ANDROID_API__=30
+cd app/src/main/jniLibs/arm64-v8a
+../openssl_src/Configure --openssldir=../openssl_src  android-arm64 -D__ANDROID_API__=30
 Configuring OpenSSL version 1.1.1x-dev (0x10101180L) for android-arm64
 Using os-specific seed configuration
 Creating configdata.pm
@@ -68,30 +93,6 @@ Creating Makefile
 ***   (If you are new to OpenSSL, you might want to consult the    ***
 ***   'Troubleshooting' section in the INSTALL file first)         ***
 ***                                                                ***
-**********************************************************************
-```
-* `armeabi-v7a`
-```
- ./Configure android-arm -D__ANDROID_API__=30                                                                                  
-Configuring OpenSSL version 1.1.1x-dev (0x10101180L) for android-arm
-Using os-specific seed configuration
-Creating configdata.pm
-Creating Makefile
-
-**********************************************************************
-***                                                                ***
-***   OpenSSL has been successfully configured                     ***
-***                                                                ***
-***   If you encounter a problem while building, please open an    ***
-***   issue on GitHub <https://github.com/openssl/openssl/issues>  ***
-***   and include the output from the following command:           ***
-***                                                                ***
-***       perl configdata.pm --dump                                ***
-***                                                                ***
-***   (If you are new to OpenSSL, you might want to consult the    ***
-***   'Troubleshooting' section in the INSTALL file first)         ***
-***                                                                ***
-**********************************************************************
 ```
 * https://hankyo-dev.tistory.com/entry/Android-%EB%AF%B8%EB%A6%AC-%EB%B9%8C%EB%93%9C%EB%90%9C-Dynamic-Libraryso-file-Android-Project%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95
 * https://developer.android.com/studio/projects/gradle-external-native-builds#groovy
