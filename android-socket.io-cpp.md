@@ -102,15 +102,11 @@ Creating Makefile
 ```
 * modify all Makefile
 ```
-diff --color Makefile Makefile.backup 
-755c755
-<       $(CC) $(LIB_CFLAGS) -L. $(LIB_LDFLAGS)  \
+diff --color ./Makefile Makefile.backup 
+22c22
+< SHLIB_EXT=.so.$(SHLIB_VERSION_NUMBER)
 ---
->       $(CC) $(LIB_CFLAGS) -L. $(LIB_LDFLAGS) -Wl,-soname=libcrypto$(SHLIB_EXT) \
-5930c5930
-<       $(CC) $(LIB_CFLAGS) -L. $(LIB_LDFLAGS)  \
----
->       $(CC) $(LIB_CFLAGS) -L. $(LIB_LDFLAGS) -Wl,-soname=libssl$(SHLIB_EXT) \
+> SHLIB_EXT=.so
 ```
 ```
 make clean && make -j
