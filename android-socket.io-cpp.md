@@ -48,8 +48,12 @@ export PATH=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:$ANDROID
 ```
 * `x86`
 ```
+pwd
+app/src/main/jniLibs
+```
+```
 mkdir x86
-cd app/src/main/jniLibs/x86
+cd x86
 ../openssl_src/Configure --openssldir=../openssl_src  android-x86 -D__ANDROID_API__=30
 Configuring OpenSSL version 1.1.1x-dev (0x10101180L) for android-x86
 Using os-specific seed configuration
@@ -73,6 +77,7 @@ Creating Makefile
 ```
 * `x86_64`
 ```
+mkdir x86_64 && cd x86_64
 ../openssl_src/Configure --openssldir=../openssl_src  android-x86_64 -D__ANDROID_API__=30
 Configuring OpenSSL version 1.1.1x-dev (0x10101180L) for android-x86_64
 Using os-specific seed configuration
