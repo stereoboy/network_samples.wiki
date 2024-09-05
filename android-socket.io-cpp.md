@@ -2,6 +2,22 @@
 ```
 git submodule update --init --recursive
 ```
+```diff
+diff --git a/socketio/android/local.properties b/socketio/android/local.properties
+index d35c1cb..140430a 100644
+--- a/socketio/android/local.properties
++++ b/socketio/android/local.properties
+@@ -7,5 +7,5 @@
+ # Location of the SDK. This is only used by Gradle.
+ # For customization when using a Version Control System, please read the
+ # header note.
+-sdk.dir=
+-android.ndkVersion=
+\ No newline at end of file
++sdk.dir=/home/rofox/Android/Sdk
++android.ndkVersion=21.4.7075529
+
+```
 ## Android ABI
 * https://developer.android.com/ndk/guides/abis
 
