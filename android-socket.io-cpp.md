@@ -16,6 +16,7 @@ git submodule update --init --recursive
 * https://hankyo-dev.tistory.com/entry/Android-%EB%AF%B8%EB%A6%AC-%EB%B9%8C%EB%93%9C%EB%90%9C-Dynamic-Libraryso-file-Android-Project%EC%97%90-%EC%B6%94%EA%B0%80%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95
 * https://developer.android.com/studio/projects/gradle-external-native-builds#groovy
 ```
+mkdir app/src/main/jniLibs/
 cd app/src/main/jniLibs/
 git clone git@github.com:openssl/openssl.git openssl_src
 
