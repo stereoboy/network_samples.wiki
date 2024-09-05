@@ -122,6 +122,30 @@ Creating Makefile
 ***   'Troubleshooting' section in the INSTALL file first)         ***
 ***                                                                ***
 ```
+* `armeabi-v7a`
+```
+mkdir armeabi-v7a && cd armeabi-v7a
+../openssl_src/Configure --openssldir=../openssl_src  android-arm -D__ANDROID_API__=30
+Configuring OpenSSL version 1.1.1x-dev (0x10101180L) for android-arm
+Using os-specific seed configuration
+Creating configdata.pm
+Creating Makefile
+
+**********************************************************************
+***                                                                ***
+***   OpenSSL has been successfully configured                     ***
+***                                                                ***
+***   If you encounter a problem while building, please open an    ***
+***   issue on GitHub <https://github.com/openssl/openssl/issues>  ***
+***   and include the output from the following command:           ***
+***                                                                ***
+***       perl configdata.pm --dump                                ***
+***                                                                ***
+***   (If you are new to OpenSSL, you might want to consult the    ***
+***   'Troubleshooting' section in the INSTALL file first)         ***
+***                                                                ***
+**********************************************************************
+```
 * modify all Makefile
 ```
 diff --color ./Makefile Makefile.backup 
