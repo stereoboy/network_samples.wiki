@@ -6,10 +6,16 @@ git submodule update --init --recursive
 * References
   * Android Gradle Plugin 4.2.0 (March 2021)
     * https://developer.android.com/build/releases/past-releases/agp-4-2-0-release-notes
+  * MVN Repository Version History
+    * https://mvnrepository.com/artifact/com.android.tools.build/gradle
 
-| Android Studio | AGP    | Gradle | NDK          | SDK Build Tools | JDK | Descriptions |
-| ---            | ---    | ---    | ---          | ---             | --- | --- |
-| 4.2.2          | 4.2.2  | 6.7.1  | 21.4.7075529 | 30.0.2          | java-11-openjdk-amd64 |  |
+| Android Studio | AGP    | Gradle | NDK          | SDK Build Tools | JDK                   | Descriptions |
+| ---            | ---    | ---    | ---          | ---             | ---                   | ---          |
+| 4.2.2          | 4.2.2  | 6.7.1  | 21.4.7075529 | 30.0.2          | java-11-openjdk-amd64 |              |
+
+| compileSdkVersion | buildToolsVersion | minSdkVersion | targetSdkVersion |
+| ---               | ---               | ---           | ---              |
+| 33                | 30.0.2            | 29            | 33               |
 
 
 
