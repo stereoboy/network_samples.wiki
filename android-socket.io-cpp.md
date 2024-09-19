@@ -2,6 +2,18 @@
 ```
 git submodule update --init --recursive
 ```
+## Android Build Setup
+* References
+  * Android Gradle Plugin 4.2.0 (March 2021)
+    * https://developer.android.com/build/releases/past-releases/agp-4-2-0-release-notes
+
+| Android Studio | AGP    | Gradle | NDK          | SDK Build Tools | JDK | Descriptions |
+| ---            | ---    | ---    | ---          | ---             | --- | --- |
+| 4.2.2          | 4.2.2  | 6.7.1  | 21.4.7075529 | 30.0.2          | java-11-openjdk-amd64 |  |
+
+
+
+
 ```diff
 diff --git a/socketio/android/local.properties b/socketio/android/local.properties
 index d35c1cb..140430a 100644
